@@ -1,0 +1,45 @@
+
+<div style="color: red; border:1px solid black">
+
+    <h1>
+        Módulo de Compartilhamento de Carrinho    
+    </h1>
+    
+    <?php 
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$session = $objectManager->create(\Magento\Customer\Model\Session::class);
+
+if ($session->isLoggedIn()):
+    $customerCollection = $objectManager->create(\Magento\Customer\Model\ResourceModel\Customer\Collection::class);
+    ?>
+
+<div class="share-quote-to-customer">
+
+<h2>Selecione um cliente para compartilhar o carrinho com este</h2>
+<small>Após compartilhar o carrinho, verificar o carrinho do cliente o qual foi compartilhado através do painel adm</small>
+    
+    <form action="/prototype/share/quote" method="post">
+        
+        <?php foreach ($customerCollection as $customer):
+                    if ($customer->getId() == $session->getCustomerId()):
+                        continue;
+                    
+                    endif; 
+                    ?>
+
+<input type="checkbox" name="customer_id" value="<?= $customer->getId() ?>" id="<?= $customer->getId() ?>">
+<label for="<?= $customer->getId() ?>"><?= $customer->getFirstname() ?></label>
+
+<?php endforeach; ?>
+
+<button>Enviar</button>
+</form>
+
+</div>
+
+<?php else: ?>
+    
+    <h1>NECESSÁRIO ESTAR LOGADO</h1>
+    
+    <?php endif ?>
+</div>
